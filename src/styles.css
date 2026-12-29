@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-ink: #12110e;
+  --color-panel: #1c1a16;
+  --color-panel-2: #26231e;
+  --color-line: #34302a;
+  --color-paper: #f3eadc;
+  --color-muted: #a39888;
+  --color-faint: #8c8276;
+  --color-brass: #d4a054;
+  --color-up: #3d9a6a;
+  --color-down: #d15a3a;
+
+  --shadow-border: 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-brass) 45%, transparent);
+    color: var(--color-ink);
+  }
+}
+
+@keyframes vane-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.vane-pulse {
+  animation: vane-pulse 2.2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vane-pulse {
+    animation: none;
+  }
+}
